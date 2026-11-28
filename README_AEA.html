@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>README AEA — bank-distress-foretoken</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #222; }
+  h1 { font-size: 18pt; margin: 0 0 4pt; }
+  h2 { font-size: 12.5pt; margin: 14pt 0 5pt; border-bottom: 1px solid #888; padding-bottom: 2pt; }
+  p { margin: 4pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9pt; }
+  th, td { border: 1px solid #999; padding: 4pt; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  code { font-family: Consolas, monospace; font-size: 9pt; }
+  pre { background: #f4f4f4; border: 1px solid #ccc; padding: 6pt; font-size: 9pt; white-space: pre-wrap; }
+  .aviso { background: #fff6d9; border: 1px solid #d8b24a; padding: 6pt; }
+  .pequeno { font-size: 9pt; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>README AEA — pacote de dados e código</h1>
+<p><strong>Projeto:</strong> bank-distress-foretoken</p>
+<p><strong>Artigo:</strong> manuscrito em preparação (metadados provisórios — o texto ainda não foi escrito).</p>
+<p><strong>Título provisório:</strong> Detecção de <em>distress</em> bancário com TabFormer hierárquico e validação por janela expansiva.</p>
+<p><strong>Autor:</strong> Gustavo M. D. S. &nbsp;|&nbsp; <strong>Ano:</strong> 2026 &nbsp;|&nbsp;
+<strong>Repositório:</strong> https://github.com/Gustavo-M-D-S/bank-distress-foretoken</p>
+
+<p class="aviso"><strong>Aviso:</strong> título, resumo e dados editoriais serão substituídos quando o artigo for escrito. Este PDF atende à estrutura exigida pela política AEA (DCAS #13) e será atualizado antes da submissão.</p>
+
+<h2>1. Data Availability Statement (DCAS #1)</h2>
+<p>Todos os dados utilizados são públicos e foram obtidos do Banco Central do Brasil. Os arquivos crus do IFData/Olinda (101 CSVs, 231,69 MB) estão incluídos neste repositório, em <code>data/raw/ifdata_olinda/</code>, com os bytes preservados por <code>.gitattributes</code>. Os painéis derivados e os artefatos dos folds são reconstruídos pelo código; não são publicados por excederem o limite de tamanho do GitHub.</p>
+
+<table>
+  <tr><th>Fonte</th><th>Conteúdo</th><th>Local no pacote</th></tr>
+  <tr><td>IFData/Olinda (BCB)</td><td>Balanços trimestrais, <code>TipoInstituicao=2</code>, 2000–2024</td><td><code>data/raw/ifdata_olinda/</code> — publicado</td></tr>
+  <tr><td>REGESP (BCB)</td><td>Regimes especiais e datas de falência/liquidação</td><td><code>data/raw/regesp/</code> — local, pendente de publicação</td></tr>
+  <tr><td>IFData 1994–1999 (BCB)</td><td>Séries semestrais anteriores</td><td><code>data/raw/ifdata_1994_1999/</code> — local, pendente de publicação</td></tr>
+  <tr><td>SGS (BCB)</td><td>Selic 432, IPCA 433, IBC-Br dessazonalizado 24364</td><td><code>data/raw/macro_sgs/</code> — cache local gerado sob demanda</td></tr>
+</table>
+
+<p><strong>Acesso legítimo e direito de redistribuição:</strong> os dados provêm de fontes públicas do BCB, sem custo e sem acesso discriminatório. A redistribuição dos arquivos crus pressupõe que os termos de uso do BCB a permitem; confirmar antes da submissão à AEA.</p>
+<p>Não foram usados dados confidenciais nem dados de pessoas naturais identificáveis.</p>
+
+<h2>2. Descrição do pacote</h2>
+<p><code>config/</code> concentra caminhos e parâmetros; <code>src/collection/</code> obtém dados externos; <code>src/processing/</code> padroniza e reconcilia entidades; <code>src/features/</code> constrói indicadores, rótulos e folds; <code>src/modeling/</code> treina os modelos; <code>src/evaluation/</code> calcula métricas e relatórios; <code>src/robustness/</code> faz ablações e bootstrap; <code>app/</code> contém o painel exploratório; <code>tests/</code> traz os testes; <code>docs/</code> reúne documentação; <code>archive/</code> guarda código legado. O dicionário de dados está em <code>docs/data_dictionary.md</code>.</p>
+
+<h2>3. Software, hardware e tempo estimado</h2>
+<p>Python ≥ 3.10; dependências em <code>pyproject.toml</code> (numpy, polars, scikit-learn, torch, matplotlib; LightGBM e TabNet opcionais). Execução prevista em CPU comum. Tempo total estimado: a preencher após a execução completa em máquina com Python.</p>
+
+<h2>4. Instruções passo a passo</h2>
+<pre>git clone https://github.com/Gustavo-M-D-S/bank-distress-foretoken.git
+cd bank-distress-foretoken
+python -m pip install -e ".[modelos,testes]"
+python -m src.collection.download_sgs --forcar
+make data
+make features
+make train
+make report
+make test</pre>
+<p class="pequeno"><code>make data</code> reconstrói <code>data/interim/ifdata_long.csv.gz</code>, <code>ifdata_wide.csv</code> e <code>standardization_report.txt</code> a partir dos CSVs crus publicados. O cache SGS é obrigatório: sem ele, <code>src/collection/download_sgs.py</code> falha com erro explícito, nunca inventa constantes. <code>src/collection/download_ifdata.py</code> ainda é um esqueleto; a reprodução depende dos crus versionados.</p>
+
+<h2>5. Mapeamento programa → resultado</h2>
+<table>
+  <tr><th>Programa</th><th>Resultado</th></tr>
+  <tr><td><code>src/processing/standardize_ifdata.py</code></td><td><code>data/interim/ifdata_long.csv.gz</code>, <code>ifdata_wide.csv</code>, <code>standardization_report.txt</code></td></tr>
+  <tr><td><code>src/processing/parse_regesp.py</code>, <code>reconcile_entities.py</code></td><td>REGESP filtrado e reconciliado (em memória)</td></tr>
+  <tr><td><code>src/features/*.py</code></td><td><code>data/processed/features_panel.parquet</code>, <code>folds/fold_N/</code></td></tr>
+  <tr><td><code>src/modeling/train_*.py</code></td><td><code>outputs/models/</code></td></tr>
+  <tr><td><code>src/evaluation/build_reports.py</code></td><td><code>outputs/tables/</code>, <code>outputs/figures/</code></td></tr>
+  <tr><td><code>src/robustness/*.py</code></td><td>Tabelas de ablação, subgrupos e bootstrap</td></tr>
+</table>
+
+<h2>6. Citações dos dados</h2>
+<p>Banco Central do Brasil. <em>Sistema IFData/Olinda</em>. https://www.bcb.gov.br/estabilidadefinanceira/ifdata</p>
+<p>Banco Central do Brasil. <em>REGESP — Regimes Especiais</em>. https://www.bcb.gov.br/estabilidadefinanceira/regesp</p>
+<p>Banco Central do Brasil. <em>Sistema Gerenciador de Séries Temporais (SGS)</em>. https://www.bcb.gov.br/estatisticas/sgs</p>
+
+<h2>7. Limitações conhecidas</h2>
+<p>REGESP e o histórico 1994–1999 ainda não estão versionados. <code>outputs/tables/</code> e <code>outputs/figures/</code> permanecem vazios até <code>make report</code>. O repositório é GitHub público, sem DOI nem depósito no OpenICPSR (DCAS #14). A licença do código está em <code>LICENSE</code>; o DAS completo está em <code>docs/data_availability.md</code>.</p>
+
+</body>
+</html>
