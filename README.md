@@ -26,7 +26,7 @@ resultados reprodutíveis.
 
 ```
 config/                  paths.py (caminhos) + experiment.yaml (protocolo)
-data/raw/                Dados crus locais (não versionados, conforme Plano A)
+data/raw/                REGESP publicado; demais crus locais (não versionados)
 data/interim/            painéis padronizados + relatório
 data/processed/          features, folds, tokens e artefatos do modelo
 src/collection/          download de IFData e SGS

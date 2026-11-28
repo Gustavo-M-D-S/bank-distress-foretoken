@@ -35,7 +35,7 @@
 <table>
   <tr><th>Fonte</th><th>Conteúdo</th><th>Local no pacote</th></tr>
   <tr><td>IFData/Olinda (BCB)</td><td>Balanços trimestrais, <code>TipoInstituicao=2</code>, 2000–2024</td><td><code>data/raw/ifdata_olinda/</code> — local, não versionado</td></tr>
-  <tr><td>REGESP (BCB)</td><td>Regimes especiais e datas de falência/liquidação</td><td><code>data/raw/regesp/</code> — local, pendente de publicação</td></tr>
+  <tr><td>REGESP (BCB)</td><td>Regimes especiais e datas de falência/liquidação</td><td><code>data/raw/regesp/</code> — coletado manualmente, publicado</td></tr>
   <tr><td>IFData 1994–1999 (BCB)</td><td>Séries semestrais anteriores</td><td><code>data/raw/ifdata_1994_1999/</code> — local, pendente de publicação</td></tr>
   <tr><td>SGS (BCB)</td><td>Selic 432, IPCA 433, IBC-Br dessazonalizado 24364</td><td><code>data/raw/macro_sgs/</code> — cache local gerado sob demanda</td></tr>
 </table>
@@ -78,7 +78,7 @@ make test</pre>
 <p>Banco Central do Brasil. <em>Sistema Gerenciador de Séries Temporais (SGS)</em>. https://www.bcb.gov.br/estatisticas/sgs</p>
 
 <h2>7. Limitações conhecidas</h2>
-<p>Nenhum dado cru é versionado (Plano A); REGESP, histórico 1994–1999 e IFData precisam estar presentes localmente. <code>outputs/tables/</code> e <code>outputs/figures/</code> permanecem vazios até <code>make report</code>. O repositório é GitHub público, sem DOI nem depósito no OpenICPSR (DCAS #14). A licença do código está em <code>LICENSE</code>; o DAS completo está em <code>docs/data_availability.md</code>.</p>
+<p>Pelo Plano A, os dados crus não são versionados, com uma exceção: o REGESP, coletado manualmente, está publicado em <code>data/raw/regesp/</code>. Histórico 1994–1999 e IFData precisam estar presentes localmente. <code>outputs/tables/</code> e <code>outputs/figures/</code> permanecem vazios até <code>make report</code>. O repositório é GitHub público, sem DOI nem depósito no OpenICPSR (DCAS #14). A licença do código está em <code>LICENSE</code>; o DAS completo está em <code>docs/data_availability.md</code>.</p>
 
 </body>
 </html>

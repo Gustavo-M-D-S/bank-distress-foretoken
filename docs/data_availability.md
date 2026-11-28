@@ -12,7 +12,7 @@ American Economic Association (DCAS 1.0).
 | Fonte | Conteúdo | Local no pacote | Citação |
 |---|---|---|---|
 | IFData/Olinda (Banco Central do Brasil) | Balanços trimestrais de instituições financeiras, `TipoInstituicao=2`, 2000-2024 | `data/raw/ifdata_olinda/` (101 CSVs, locais; não versionados conforme Plano A) | Banco Central do Brasil, Sistema IFData/Olinda, <https://www.bcb.gov.br/estabilidadefinanceira/ifdata> |
-| REGESP (Banco Central do Brasil) | Regimes especiais e datas de falência/liquidação | `data/raw/regesp/` (local, pendente de publicação) | Banco Central do Brasil, REGESP, <https://www.bcb.gov.br/estabilidadefinanceira/regesp> |
+| REGESP (Banco Central do Brasil) | Regimes especiais e datas de falência/liquidação | `data/raw/regesp/` (coletado manualmente, **publicado**) | Banco Central do Brasil, REGESP, <https://www.bcb.gov.br/estabilidadefinanceira/regesp> |
 | IFData 1994-1999 (Banco Central do Brasil) | Séries semestrais anteriores | `data/raw/ifdata_1994_1999/` (local, pendente de publicação) | Banco Central do Brasil, IFData |
 | SGS (Banco Central do Brasil) | Selic (432), IPCA (433), IBC-Br dessazonalizado (24364) | `data/raw/macro_sgs/` (cache local, gerado sob demanda) | Banco Central do Brasil, SGS, <https://www.bcb.gov.br/estatisticas/sgs> |
 
@@ -64,7 +64,8 @@ Tempo total estimado: `[PREENCHER APÓS EXECUÇÃO EM MÁQUINA COM PYTHON]`.
 
 ## 5. Limitações conhecidas
 
-- Nenhum dado cru é versionado (Plano A); REGESP, histórico 1994-1999 e IFData
-  precisam estar presentes localmente antes de `make data`.
+- Pelo Plano A, os dados crus não são versionados, com uma exceção: o REGESP,
+  coletado manualmente, está publicado em `data/raw/regesp/`. IFData e histórico
+  1994-1999 precisam estar presentes localmente antes de `make data`.
 - `outputs/tables/` e `outputs/figures/` estão vazios até `make report`.
 - O repositório é GitHub público, sem DOI nem depósito no OpenICPSR (DCAS #14).
