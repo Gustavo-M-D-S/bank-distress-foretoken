@@ -11,7 +11,7 @@ American Economic Association (DCAS 1.0).
 
 | Fonte | Conteúdo | Local no pacote | Citação |
 |---|---|---|---|
-| IFData/Olinda (Banco Central do Brasil) | Balanços trimestrais de instituições financeiras, `TipoInstituicao=2`, 2000-2024 | `data/raw/ifdata_olinda/` (101 CSVs, publicados) | Banco Central do Brasil, Sistema IFData/Olinda, <https://www.bcb.gov.br/estabilidadefinanceira/ifdata> |
+| IFData/Olinda (Banco Central do Brasil) | Balanços trimestrais de instituições financeiras, `TipoInstituicao=2`, 2000-2024 | `data/raw/ifdata_olinda/` (101 CSVs, locais; não versionados conforme Plano A) | Banco Central do Brasil, Sistema IFData/Olinda, <https://www.bcb.gov.br/estabilidadefinanceira/ifdata> |
 | REGESP (Banco Central do Brasil) | Regimes especiais e datas de falência/liquidação | `data/raw/regesp/` (local, pendente de publicação) | Banco Central do Brasil, REGESP, <https://www.bcb.gov.br/estabilidadefinanceira/regesp> |
 | IFData 1994-1999 (Banco Central do Brasil) | Séries semestrais anteriores | `data/raw/ifdata_1994_1999/` (local, pendente de publicação) | Banco Central do Brasil, IFData |
 | SGS (Banco Central do Brasil) | Selic (432), IPCA (433), IBC-Br dessazonalizado (24364) | `data/raw/macro_sgs/` (cache local, gerado sob demanda) | Banco Central do Brasil, SGS, <https://www.bcb.gov.br/estatisticas/sgs> |
@@ -26,8 +26,10 @@ neste repositório pressupõe que os termos de uso do BCB a permitem;
 
 ## 2. Dados de análise e reprodutibilidade
 
-Os arquivos crus publicados em `data/raw/ifdata_olinda/` são imutáveis
-(bytes preservados por `.gitattributes`). Os painéis derivados
+Os arquivos crus mantidos em `data/raw/ifdata_olinda/` são imutáveis no
+computador que executa o pipeline, mas **não são versionados**: o Plano A exige
+que `data/raw/` fique fora do Git e que a coleta seja reproduzida por
+`make collect`. Os painéis derivados
 (`data/interim/ifdata_long.parquet`, `ifdata_wide.parquet`) e as features/folds
 (`data/processed/`) **não são publicados** por excederem o limite de tamanho
 do GitHub, mas são reconstruídos com:
@@ -38,8 +40,9 @@ make features
 ```
 
 O cache SGS é obtido com `python -m src.collection.download_sgs --forcar`.
-`src/collection/download_ifdata.py` ainda é um esqueleto; por isso a
-reprodução depende dos CSVs crus versionados.
+`src/collection/download_ifdata.py` ainda é um esqueleto (`baixar_lote` levanta
+`NotImplementedError`); enquanto não for implementado, um clone limpo não
+consegue reproduzir a coleta do IFData apenas com `make collect`.
 
 ## 3. Mapeamento programa → resultado
 
@@ -60,6 +63,7 @@ Tempo total estimado: `[PREENCHER APÓS EXECUÇÃO EM MÁQUINA COM PYTHON]`.
 
 ## 5. Limitações conhecidas
 
-- REGESP e o histórico 1994-1999 ainda não estão versionados.
+- Nenhum dado cru é versionado (Plano A); REGESP, histórico 1994-1999 e IFData
+  precisam estar presentes localmente antes de `make data`.
 - `outputs/tables/` e `outputs/figures/` estão vazios até `make report`.
 - O repositório é GitHub público, sem DOI nem depósito no OpenICPSR (DCAS #14).

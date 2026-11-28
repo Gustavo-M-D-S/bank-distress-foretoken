@@ -25,10 +25,12 @@ python -m src.collection.download_sgs --codigo 433 --forcar
 
 ## `download_ifdata.py`
 
-Esqueleto documentado da coleta IFData. Os CSVs crus já estão versionados em
-`data/raw/ifdata_olinda` (2000-2024) e `data/raw/ifdata_1994_1999` (semestral,
-fora do escopo). `baixar_lote` levanta `NotImplementedError` em vez de gerar
-dados parciais. A padronização real está em `src/processing/standardize_ifdata.py`.
+Esqueleto documentado da coleta IFData. Segundo o Plano A, os CSVs crus não são
+versionados: ficam em `data/raw/ifdata_olinda` (2000-2024) e
+`data/raw/ifdata_1994_1999` (semestral, fora do escopo) no computador que executa
+o pipeline. `baixar_lote` ainda levanta `NotImplementedError` — implementar a
+coleta completa é pré-requisito para reproduzir o pacote a partir de um clone
+limpo. A padronização real está em `src/processing/standardize_ifdata.py`.
 
 ### Nota sobre `standardize_ifdata.py` (requisito 1.2)
 

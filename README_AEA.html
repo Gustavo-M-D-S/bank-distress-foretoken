@@ -30,11 +30,11 @@
 <p class="aviso"><strong>Aviso:</strong> título, resumo e dados editoriais serão substituídos quando o artigo for escrito. Este PDF atende à estrutura exigida pela política AEA (DCAS #13) e será atualizado antes da submissão.</p>
 
 <h2>1. Data Availability Statement (DCAS #1)</h2>
-<p>Todos os dados utilizados são públicos e foram obtidos do Banco Central do Brasil. Os arquivos crus do IFData/Olinda (101 CSVs, 231,69 MB) estão incluídos neste repositório, em <code>data/raw/ifdata_olinda/</code>, com os bytes preservados por <code>.gitattributes</code>. Os painéis derivados e os artefatos dos folds são reconstruídos pelo código; não são publicados por excederem o limite de tamanho do GitHub.</p>
+<p>Todos os dados utilizados são públicos e foram obtidos do Banco Central do Brasil. Conforme o Plano A, os arquivos crus <strong>não são versionados</strong>: ficam em <code>data/raw/ifdata_olinda/</code> no computador que executa o pipeline e devem ser obtidos novamente com <code>make collect</code>. Os painéis derivados e os artefatos dos folds são reconstruídos pelo código.</p>
 
 <table>
   <tr><th>Fonte</th><th>Conteúdo</th><th>Local no pacote</th></tr>
-  <tr><td>IFData/Olinda (BCB)</td><td>Balanços trimestrais, <code>TipoInstituicao=2</code>, 2000–2024</td><td><code>data/raw/ifdata_olinda/</code> — publicado</td></tr>
+  <tr><td>IFData/Olinda (BCB)</td><td>Balanços trimestrais, <code>TipoInstituicao=2</code>, 2000–2024</td><td><code>data/raw/ifdata_olinda/</code> — local, não versionado</td></tr>
   <tr><td>REGESP (BCB)</td><td>Regimes especiais e datas de falência/liquidação</td><td><code>data/raw/regesp/</code> — local, pendente de publicação</td></tr>
   <tr><td>IFData 1994–1999 (BCB)</td><td>Séries semestrais anteriores</td><td><code>data/raw/ifdata_1994_1999/</code> — local, pendente de publicação</td></tr>
   <tr><td>SGS (BCB)</td><td>Selic 432, IPCA 433, IBC-Br dessazonalizado 24364</td><td><code>data/raw/macro_sgs/</code> — cache local gerado sob demanda</td></tr>
@@ -59,7 +59,7 @@ make features
 make train
 make report
 make test</pre>
-<p class="pequeno"><code>make data</code> reconstrói <code>data/interim/ifdata_long.parquet</code>, <code>ifdata_wide.parquet</code> e <code>standardization_report.txt</code> a partir dos CSVs crus publicados. O cache SGS é obrigatório: sem ele, <code>src/collection/download_sgs.py</code> falha com erro explícito, nunca inventa constantes. <code>src/collection/download_ifdata.py</code> ainda é um esqueleto; a reprodução depende dos crus versionados.</p>
+<p class="pequeno"><code>make data</code> reconstrói <code>data/interim/ifdata_long.parquet</code>, <code>ifdata_wide.parquet</code> e <code>standardization_report.txt</code> a partir dos CSVs crus locais. O cache SGS é obrigatório: sem ele, <code>src/collection/download_sgs.py</code> falha com erro explícito, nunca inventa constantes. <code>src/collection/download_ifdata.py</code> ainda é um esqueleto; implementar a coleta completa é pré-requisito para reproduzir o pacote a partir de um clone limpo.</p>
 
 <h2>5. Mapeamento programa → resultado</h2>
 <table>
@@ -78,7 +78,7 @@ make test</pre>
 <p>Banco Central do Brasil. <em>Sistema Gerenciador de Séries Temporais (SGS)</em>. https://www.bcb.gov.br/estatisticas/sgs</p>
 
 <h2>7. Limitações conhecidas</h2>
-<p>REGESP e o histórico 1994–1999 ainda não estão versionados. <code>outputs/tables/</code> e <code>outputs/figures/</code> permanecem vazios até <code>make report</code>. O repositório é GitHub público, sem DOI nem depósito no OpenICPSR (DCAS #14). A licença do código está em <code>LICENSE</code>; o DAS completo está em <code>docs/data_availability.md</code>.</p>
+<p>Nenhum dado cru é versionado (Plano A); REGESP, histórico 1994–1999 e IFData precisam estar presentes localmente. <code>outputs/tables/</code> e <code>outputs/figures/</code> permanecem vazios até <code>make report</code>. O repositório é GitHub público, sem DOI nem depósito no OpenICPSR (DCAS #14). A licença do código está em <code>LICENSE</code>; o DAS completo está em <code>docs/data_availability.md</code>.</p>
 
 </body>
 </html>
