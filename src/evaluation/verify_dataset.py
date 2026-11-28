@@ -32,16 +32,27 @@ from src.modeling.tabformer_core import pasta_dados  # noqa: E402
 
 PASTA = pasta_dados()
 DIRETORIO_ARQUIVOS = os.path.dirname(os.path.abspath(__file__))
-ARQUIVO_ATRIBUTOS = os.path.join(PASTA, "atributos_continuos.csv")
+ARQUIVO_PARQUET = os.path.join(PASTA, "features_continuous.parquet")
+ARQUIVO_CSV = os.path.join(PASTA, "atributos_continuos.csv")
+ARQUIVO_ATRIBUTOS = (ARQUIVO_PARQUET if os.path.exists(ARQUIVO_PARQUET)
+                     else ARQUIVO_CSV)
+ARQUIVO_METADADOS = os.path.join(PASTA, "metadata.json")
+if not os.path.exists(ARQUIVO_METADADOS):
+    ARQUIVO_METADADOS = os.path.join(PASTA, "metadados.json")
 ARQUIVO_REGESP = os.path.join(DIRETORIO_ARQUIVOS, "Regesp_Internet_Exportar-1.csv")
 DIVISOES = ("treino", "validacao", "teste")
 
 
 def _ler_atributos(colunas: list[str] | None = None) -> pl.DataFrame:
-    """Lê o CSV de atributos garantindo `cod_inst` como texto (tem códigos 'C0…')."""
-    return pl.read_csv(ARQUIVO_ATRIBUTOS, separator=";", columns=colunas,
-                       schema_overrides={"cod_inst": pl.String,
-                                         "periodo": pl.String})
+    """Lê as features contínuas (Parquet canônico ou CSV legado)."""
+    if ARQUIVO_ATRIBUTOS.endswith(".parquet"):
+        quadro = pl.read_parquet(ARQUIVO_ATRIBUTOS, columns=colunas)
+    else:
+        quadro = pl.read_csv(ARQUIVO_ATRIBUTOS, separator=";", columns=colunas,
+                             schema_overrides={"cod_inst": pl.String,
+                                               "periodo": pl.String})
+    return quadro.with_columns(pl.col("cod_inst").cast(pl.String),
+                               pl.col("periodo").cast(pl.String))
 
 
 def _cnpjs_falidos() -> set[str]:
@@ -56,7 +67,7 @@ def _cnpjs_falidos() -> set[str]:
 
 
 def principal() -> None:
-    with open(os.path.join(PASTA, "metadados.json"), encoding="utf-8") as arquivo:
+    with open(ARQUIVO_METADADOS, encoding="utf-8") as arquivo:
         metadados = json.load(arquivo)
 
     nomes = metadados["nomes_campos"]

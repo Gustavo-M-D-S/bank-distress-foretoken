@@ -62,8 +62,11 @@ def pasta_tabformer() -> Path:
 
 
 def caminho_metadados() -> Path:
-    """Metadados de tokens/rótulos do TabFormer."""
-    return pasta_tabformer() / "metadados.json"
+    """Metadados de tokens/rótulos do TabFormer (`metadata.json` é o canônico)."""
+    return _primeiro_existente([
+        pasta_tabformer() / "metadata.json",
+        pasta_tabformer() / "metadados.json",
+    ])
 
 
 def caminho_classificador() -> Path:
@@ -85,8 +88,11 @@ def caminho_metricas() -> Path:
 
 
 def caminho_atributos() -> Path:
-    """Atributos contínuos (base das abas interativas do TabFormer)."""
-    return pasta_tabformer() / "atributos_continuos.csv"
+    """Atributos contínuos (Parquet canônico, com fallback para o CSV legado)."""
+    return _primeiro_existente([
+        pasta_tabformer() / "features_continuous.parquet",
+        pasta_tabformer() / "atributos_continuos.csv",
+    ])
 
 
 def caminho_X_teste() -> Path:

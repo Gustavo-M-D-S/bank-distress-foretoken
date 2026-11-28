@@ -15,7 +15,7 @@ if _RAIZ_PROJETO not in sys.path:
     sys.path.insert(0, _RAIZ_PROJETO)
 
 from app import caminhos
-from app.pagina_tabformer import pagina_tabformer
+from app.tabformer_page import pagina_tabformer
 from app.pagina_comportamento import pagina_comportamento
 warnings.filterwarnings("ignore")
 

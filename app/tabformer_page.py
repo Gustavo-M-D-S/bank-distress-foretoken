@@ -52,17 +52,22 @@ def carregar_dados_tabformer():
     """Carrega os atributos contínuos e o mapa de nomes do REGESP."""
     if not ARQ_ATRIBUTOS.exists():
         return None, None
-    df = pl.read_csv(
-        str(ARQ_ATRIBUTOS),
-        separator=";",
-        encoding="utf8-lossy",
-        schema_overrides={
-            "cod_inst": pl.String,
-            "periodo": pl.String,
-            "ano": pl.Int32,
-            "trimestre": pl.Int32,
-        },
-    )
+    if ARQ_ATRIBUTOS.suffix == ".parquet":
+        df = pl.read_parquet(str(ARQ_ATRIBUTOS))
+    else:
+        df = pl.read_csv(
+            str(ARQ_ATRIBUTOS),
+            separator=";",
+            encoding="utf8-lossy",
+            schema_overrides={
+                "cod_inst": pl.String,
+                "periodo": pl.String,
+                "ano": pl.Int32,
+                "trimestre": pl.Int32,
+            },
+        )
+    df = df.with_columns(pl.col("cod_inst").cast(pl.String),
+                         pl.col("periodo").cast(pl.String))
     mapa_nomes = {}
     reg = caminhos.carregar_regesp()
     if not reg.empty and "NomeIf" in reg.columns:
@@ -1111,7 +1116,7 @@ def pagina_tabformer(lf=None, wf=None, regesp=None):
                     metricas.get("limiar", 0.5) if metricas else 0.5)
                 exibir_deteccao_interativa(df_full, mapa_nomes, meta, limiar_det)
             else:
-                st.warning("Atributos contínuos (`atributos_continuos.csv`) ou metadados não encontrados.")
+                st.warning("Atributos contínuos (`features_continuous.parquet`) ou metadados não encontrados.")
         else:
             st.warning("Classificador TabFormer não encontrado. Execute o treinamento primeiro.")
 

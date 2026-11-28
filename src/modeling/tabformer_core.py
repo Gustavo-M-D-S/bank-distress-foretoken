@@ -490,9 +490,18 @@ def tokens_do_quadro(quadro: pl.DataFrame, campos_numericos: list[str],
 # ----------------------------------------------------------------------------- #
 # 5. Carregamento de artefatos treinados
 # ----------------------------------------------------------------------------- #
+def _caminho_metadados(pasta: str) -> str:
+    """Metadados canônicos (`metadata.json`), com fallback legado."""
+    canonico = os.path.join(pasta, "metadata.json")
+    if os.path.exists(canonico):
+        return canonico
+    legado = os.path.join(pasta, "metadados.json")
+    return legado if os.path.exists(legado) else canonico
+
+
 def carregar_metadados(caminho: str | None = None) -> dict:
-    """Lê `metadados.json` (campos, vocabulários, divisão, contadores)."""
-    caminho = caminho or os.path.join(pasta_dados(), "metadados.json")
+    """Lê `metadata.json` (campos, vocabulários, divisão, contadores)."""
+    caminho = caminho or _caminho_metadados(pasta_dados())
     with open(caminho, encoding="utf-8") as arquivo:
         return json.load(arquivo)
 
@@ -521,7 +530,7 @@ def carregar_classificador(caminho: str | None = None, pasta: str | None = None,
             f"Classificador não encontrado em {caminho}. Treine com "
             "`python -m src.modeling.train_tabformer` ou pela aba 'Treinar' do app.")
 
-    metadados = carregar_metadados(os.path.join(pasta, "metadados.json"))
+    metadados = carregar_metadados(_caminho_metadados(pasta))
     checkpoint = torch.load(caminho, map_location="cpu", weights_only=True)
     configuracao = dict(checkpoint.get("configuracao") or {})
     metricas = carregar_metricas(os.path.join(pasta, "metricas_teste.json")) or {}

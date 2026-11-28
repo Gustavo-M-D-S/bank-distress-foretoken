@@ -155,7 +155,11 @@ def _colunas_atributos(quadro: pl.DataFrame) -> list[str]:
 def carregar_fold(pasta_dados: str, nome_fold: str,
                   caminho_parquet: str | None = None):
     """Lê as features de um fold do parquet (ou do CSV legado)."""
-    caminho_parquet = caminho_parquet or str(FEATURES_PANEL)
+    if caminho_parquet is None:
+        por_fold = os.path.join(pasta_dados, "folds", nome_fold,
+                                "features_continuous.parquet")
+        caminho_parquet = (por_fold if os.path.exists(por_fold)
+                           else str(FEATURES_PANEL))
     if os.path.exists(caminho_parquet):
         quadro = pl.read_parquet(caminho_parquet)
         if "fold" in quadro.columns:

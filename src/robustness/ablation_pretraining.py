@@ -8,7 +8,7 @@ trimestre) e resume as configurações que nela estão presentes. Assim, o mesmo
 código serve para comparar checkpoints K=4 e K=1 sem duplicar treinamento.
 
 Uso:
-    python -m src.robustness.ablacao \
+    python -m src.robustness.ablation_pretraining \
         --previsoes outputs/tables/previsoes_teste.csv \
         --saida outputs/metrics/ablacao.json
 """

@@ -85,6 +85,15 @@ sys.stdout.reconfigure(line_buffering=True)
 # ----------------------------------------------------------------------------- #
 # 0. Caminhos e serialização
 # ----------------------------------------------------------------------------- #
+def caminho_metadados(pasta: str) -> str:
+    """Metadados canônicos (`metadata.json`), com fallback legado."""
+    canonico = os.path.join(pasta, "metadata.json")
+    if os.path.exists(canonico):
+        return canonico
+    legado = os.path.join(pasta, "metadados.json")
+    return legado if os.path.exists(legado) else canonico
+
+
 def caminhos_pasta(pasta: str, sufixo: str = "") -> dict:
     """Caminhos locais e canônicos dos artefatos de uma pasta/fold.
 
@@ -95,7 +104,7 @@ def caminhos_pasta(pasta: str, sufixo: str = "") -> dict:
     return {
         "dados": pasta,
         "nome": nome,
-        "metadados": os.path.join(pasta, "metadados.json"),
+        "metadados": caminho_metadados(pasta),
         "pre_treino": os.path.join(pasta, f"tabformer_pre_treino{sufixo}.pt"),
         "classificador": os.path.join(pasta, f"tabformer_classificador{sufixo}.pt"),
         "metricas": os.path.join(pasta, f"metricas_teste{sufixo}.json"),
@@ -141,7 +150,7 @@ def carregar_conjuntos(pasta: str, teste_rapido: bool = False):
     rótulo vier achatado por trimestre (N*K), toma o rótulo do ÚLTIMO trimestre
     válido de cada sequência. Nunca devolve o modelo achatado para o treino.
     """
-    with open(os.path.join(pasta, "metadados.json"), encoding="utf-8") as arquivo:
+    with open(caminho_metadados(pasta), encoding="utf-8") as arquivo:
         metadados = json.load(arquivo)
     esquema = metadados.get("esquema_tokens", "v1")
     janelas = int(metadados.get("janela_k", 1) or 1)

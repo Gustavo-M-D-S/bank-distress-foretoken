@@ -9,7 +9,7 @@ PYTHON ?= python
 CONFIG ?= config/experiment.yaml
 PREVISOES ?= outputs/tables/previsoes_teste.csv
 
-.PHONY: collect data features train robustness ablacao subgrupos bootstrap report test app all
+.PHONY: collect data features train robustness ablacao sensibilidade subgrupos bootstrap report test app all
 
 collect:
 	$(PYTHON) -m src.collection.bcb_ifdata
@@ -28,17 +28,21 @@ train:
 
 # Ablação K=4 vs K=1 × horizontes 180/365/730 × lags 60/90.
 ablacao:
-	$(PYTHON) -m src.robustness.ablacao --config $(CONFIG) --previsoes $(PREVISOES)
+	$(PYTHON) -m src.robustness.ablation_pretraining --config $(CONFIG) --previsoes $(PREVISOES)
+
+# Horizontes 180/365/730 dias × lags 60/90 dias.
+sensibilidade:
+	$(PYTHON) -m src.robustness.sensitivity_horizon --config $(CONFIG) --previsoes $(PREVISOES)
 
 # Bancos / Cooperativas / Não-Bancos e porte S1–S5, com IC por bootstrap.
 subgrupos:
-	$(PYTHON) -m src.robustness.subgrupos --config $(CONFIG) --previsoes $(PREVISOES)
+	$(PYTHON) -m src.robustness.subgroup_analysis --config $(CONFIG) --previsoes $(PREVISOES)
 
 # IC da AUPRC e teste pareado de diferença entre modelos (1000 reamostragens).
 bootstrap:
-	$(PYTHON) -m src.robustness.bootstrap --config $(CONFIG) --previsoes $(PREVISOES)
+	$(PYTHON) -m src.robustness.statistical_tests --config $(CONFIG) --previsoes $(PREVISOES)
 
-robustness: ablacao subgrupos bootstrap
+robustness: ablacao sensibilidade subgrupos bootstrap
 
 report:
 	$(PYTHON) -m src.evaluation.build_reports

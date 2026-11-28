@@ -26,7 +26,7 @@ SAÍDAS
 * ``data/processed/features_panel.parquet`` — painel contínuo com
   ``segmento_porte``, rótulos, datas e divisões (todos os folds);
 * ``data/processed/folds/fold_N/`` — ``X_*.npy``, ``y_*.npy``, ``M_*.npy``,
-  ``metadados.json`` e ``atributos_continuos.csv`` (compatibilidade);
+  ``metadata.json`` e ``features_continuous.parquet`` (nomes canônicos);
 * ``data/processed/folds/fold_index.json`` — índice dos folds e das colunas.
 
 USO
@@ -345,11 +345,12 @@ def processar_plano(quadro_base: pl.DataFrame, campos_numericos: list[str],
             continue
         np.save(pasta_plano / f"y_{divisao}.npy", rotulos)
 
-    with (pasta_plano / "metadados.json").open("w", encoding="utf-8") as arquivo:
+    with (pasta_plano / "metadata.json").open("w", encoding="utf-8") as arquivo:
         json.dump(metadados, arquivo, ensure_ascii=False, indent=1)
-    quadro.select(COLUNAS_CSV + campos_numericos + list(CAMPOS_CATEGORICOS)).write_csv(
-        pasta_plano / "atributos_continuos.csv", separator=";")
-    quadro.write_parquet(pasta_plano / "features.parquet")
+    # Nomes canônicos do plano A: features contínuas em Parquet e metadados em
+    # `metadata.json`. O CSV legado não é mais gravado.
+    quadro.select(COLUNAS_CSV + campos_numericos + list(CAMPOS_CATEGORICOS)).write_parquet(
+        pasta_plano / "features_continuous.parquet")
     return quadro, metadados, {"nome": nome_plano, "pasta": str(pasta_plano)}
 
 

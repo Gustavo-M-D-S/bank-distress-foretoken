@@ -10,7 +10,7 @@ A AUPRC de cada subgrupo ganha intervalo de confiança por block bootstrap com
 as instituições como unidade de reamostragem (`src.robustness.bootstrap`).
 
 Uso:
-    python -m src.robustness.subgrupos \
+    python -m src.robustness.subgroup_analysis \
         --previsoes outputs/tables/previsoes_teste.csv \
         --saida outputs/tables/robustez_subgrupos.csv
 """

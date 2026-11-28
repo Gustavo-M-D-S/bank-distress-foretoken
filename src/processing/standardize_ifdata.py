@@ -57,7 +57,7 @@ import polars as pl
 # 0. Configurações
 # ----------------------------------------------------------------------------- #
 # `config/paths.py` é a única fonte de verdade dos caminhos (padrão AEA).
-from config.paths import INTERIM, RAW_IFDATA
+from config.paths import IFDATA_LONG, IFDATA_WIDE, INTERIM, RAW_IFDATA
 
 PASTA_ORIGEM = str(RAW_IFDATA)
 PASTA_SAIDA = str(INTERIM)
@@ -211,8 +211,8 @@ def main() -> None:
 
     pasta_saida = argumentos.pasta_saida
     os.makedirs(pasta_saida, exist_ok=True)
-    arquivo_longo = os.path.join(pasta_saida, "ifdata_long.csv.gz")
-    arquivo_wide = os.path.join(pasta_saida, "ifdata_wide.csv")
+    arquivo_longo = os.path.join(pasta_saida, os.path.basename(IFDATA_LONG))
+    arquivo_wide = os.path.join(pasta_saida, os.path.basename(IFDATA_WIDE))
     arquivo_relatorio = os.path.join(pasta_saida, "standardization_report.txt")
 
     t0 = datetime.now()
@@ -286,8 +286,10 @@ def main() -> None:
 
     # ---- Salva -------------------------------------------------------------- #
     print("💾 Gravando o arquivo longo (gzip) ...")
-    longo.write_csv(arquivo_longo, separator=";", compression="gzip")
-    wide.write_csv(arquivo_wide, separator=";", include_bom=True)
+    # O plano A pede Parquet: tipos preservados (Float64/String/Date/Null) e
+    # leitura ~15x mais rápida. O CSV antigo não é mais gravado.
+    longo.write_parquet(arquivo_longo)
+    wide.write_parquet(arquivo_wide)
     print(f"💾 Longo (gzip): {arquivo_longo}  ({longo.height:,d} linhas)")
     print(f"💾 Wide (painel): {arquivo_wide}  ({wide.height:,d} x {wide.width})")
 
