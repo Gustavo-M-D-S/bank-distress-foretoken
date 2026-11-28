@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-00_padronizar_dados.py
-======================
+standardize_ifdata.py
+=====================
 Padroniza e consolida os arquivos IFData do Banco Central do Brasil
 (2000 a 2024, trimestral).
 
@@ -10,7 +10,7 @@ Reescrito em **polars** (não pandas): a origem tem 2,3 GB em 446 arquivos e o
 painel longo passa de 11,7 milhões de linhas; com polars o processamento roda
 em minutos e sem estourar a memória da máquina.
 
-FONTES / FORMATOS ENCONTRADOS EM `dados_bcb_olinda/`:
+FONTES / FORMATOS ENCONTRADOS EM `data/raw/ifdata_olinda/`:
   * Formato SNAKE  (2000-2013): colunas em minúsculo com "_" e decimal com vírgula
       -> tipo_instituicao;cod_inst;ano_mes;nome_relatorio;...;saldo
   * Formato PASCAL (2014-2024): colunas em PascalCase e decimal com ponto
@@ -29,18 +29,19 @@ O QUE ESTE SCRIPT FAZ MELHOR QUE A VERSÃO ANTERIOR (Gemini/GNN):
      no Resumo E no relatório detalhado, DOBRANDO os valores (verificado: o
      Ativo Total do 00058338/201403 saiu 2x maior em gnn_nodes_features.csv).
      Aqui cada coluna larga leva o prefixo do relatório e o nome completo;
-  6. Gera um RELATÓRIO DE QUALIDADE em texto (para conferência na dissertação).
+  6. Preserva ausências como nulo (nunca `fill_null(0.0)`);
+  7. Gera um RELATÓRIO DE QUALIDADE em texto (para conferência na dissertação).
 
-SAÍDAS (pasta `dados/`)
------------------------
-  * ifdata_longo_padronizado.csv.gz  -> formato longo (1 linha por conta/inst./período)
-  * ifdata_wide_panel.csv            -> matriz larga  (1 linha por inst./período)
-  * relatorio_padronizacao.txt       -> relatório de qualidade da padronização
+SAÍDAS (pasta `data/interim/`)
+------------------------------
+  * ifdata_long.parquet            -> formato longo (1 linha por conta/inst./período)
+  * ifdata_wide.parquet            -> matriz larga  (1 linha por inst./período)
+  * standardization_report.txt     -> relatório de qualidade da padronização
 
 USO
 ---
-    python 00_padronizar_dados.py
-    python 00_padronizar_dados.py --limite 12 --pasta-saida /tmp/teste_00   # teste rápido
+    python -m src.processing.standardize_ifdata
+    python -m src.processing.standardize_ifdata --limite 12 --pasta-saida /tmp/teste_00   # teste rápido
 """
 
 from __future__ import annotations

@@ -28,7 +28,7 @@ neste repositório pressupõe que os termos de uso do BCB a permitem;
 
 Os arquivos crus publicados em `data/raw/ifdata_olinda/` são imutáveis
 (bytes preservados por `.gitattributes`). Os painéis derivados
-(`data/interim/ifdata_long.csv.gz`, `ifdata_wide.csv`) e as features/folds
+(`data/interim/ifdata_long.parquet`, `ifdata_wide.parquet`) e as features/folds
 (`data/processed/`) **não são publicados** por excederem o limite de tamanho
 do GitHub, mas são reconstruídos com:
 
@@ -45,7 +45,7 @@ reprodução depende dos CSVs crus versionados.
 
 | Programa | Resultado |
 |---|---|
-| `src/processing/standardize_ifdata.py` | `data/interim/ifdata_long.csv.gz`, `ifdata_wide.csv`, `standardization_report.txt` |
+| `src/processing/standardize_ifdata.py` | `data/interim/ifdata_long.parquet`, `ifdata_wide.parquet`, `standardization_report.txt` |
 | `src/processing/parse_regesp.py`, `reconcile_entities.py` | REGESP filtrado e reconciliado (em memória) |
 | `src/features/*.py` | `data/processed/features_panel.parquet`, `folds/fold_N/` |
 | `src/modeling/train_*.py` | `outputs/models/` |

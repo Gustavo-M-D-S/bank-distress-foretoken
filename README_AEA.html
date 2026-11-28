@@ -59,12 +59,12 @@ make features
 make train
 make report
 make test</pre>
-<p class="pequeno"><code>make data</code> reconstrói <code>data/interim/ifdata_long.csv.gz</code>, <code>ifdata_wide.csv</code> e <code>standardization_report.txt</code> a partir dos CSVs crus publicados. O cache SGS é obrigatório: sem ele, <code>src/collection/download_sgs.py</code> falha com erro explícito, nunca inventa constantes. <code>src/collection/download_ifdata.py</code> ainda é um esqueleto; a reprodução depende dos crus versionados.</p>
+<p class="pequeno"><code>make data</code> reconstrói <code>data/interim/ifdata_long.parquet</code>, <code>ifdata_wide.parquet</code> e <code>standardization_report.txt</code> a partir dos CSVs crus publicados. O cache SGS é obrigatório: sem ele, <code>src/collection/download_sgs.py</code> falha com erro explícito, nunca inventa constantes. <code>src/collection/download_ifdata.py</code> ainda é um esqueleto; a reprodução depende dos crus versionados.</p>
 
 <h2>5. Mapeamento programa → resultado</h2>
 <table>
   <tr><th>Programa</th><th>Resultado</th></tr>
-  <tr><td><code>src/processing/standardize_ifdata.py</code></td><td><code>data/interim/ifdata_long.csv.gz</code>, <code>ifdata_wide.csv</code>, <code>standardization_report.txt</code></td></tr>
+  <tr><td><code>src/processing/standardize_ifdata.py</code></td><td><code>data/interim/ifdata_long.parquet</code>, <code>ifdata_wide.parquet</code>, <code>standardization_report.txt</code></td></tr>
   <tr><td><code>src/processing/parse_regesp.py</code>, <code>reconcile_entities.py</code></td><td>REGESP filtrado e reconciliado (em memória)</td></tr>
   <tr><td><code>src/features/*.py</code></td><td><code>data/processed/features_panel.parquet</code>, <code>folds/fold_N/</code></td></tr>
   <tr><td><code>src/modeling/train_*.py</code></td><td><code>outputs/models/</code></td></tr>

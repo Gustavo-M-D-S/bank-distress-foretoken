@@ -58,7 +58,7 @@ plano de contas em 2014.
   máscara é ones — formato legado ainda aceito pelo modelo.
 
 Saídas em `data/processed/`: `features_panel.parquet`, `folds/`, `X_*.npy`,
-`y_*.npy`, `M_*.npy`, `atributos_continuos.csv` e `metadados.json`.
+`y_*.npy`, `M_*.npy`, `features_continuous.parquet` e `metadata.json`.
 
 ## 3. Arquitetura de dois níveis
 
