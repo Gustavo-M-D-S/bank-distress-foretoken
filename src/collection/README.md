@@ -25,12 +25,14 @@ python -m src.collection.download_sgs --codigo 433 --forcar
 
 ## `download_ifdata.py`
 
-Esqueleto documentado da coleta IFData. Segundo o Plano A, os CSVs crus não são
-versionados: ficam em `data/raw/ifdata_olinda` (2000-2024) e
+Coleta real do IFData, reproduzindo o notebook original. Segundo o Plano A, os
+CSVs crus não são versionados: ficam em `data/raw/ifdata_olinda` (2000-2024) e
 `data/raw/ifdata_1994_1999` (semestral, fora do escopo) no computador que executa
-o pipeline. `baixar_lote` ainda levanta `NotImplementedError` — implementar a
-coleta completa é pré-requisito para reproduzir o pacote a partir de um clone
-limpo. A padronização real está em `src/processing/standardize_ifdata.py`.
+o pipeline. Num clone limpo, rode `python -m src.collection.download_ifdata
+--baixar` (ou `make collect`) para reconstruir o cache; a rotina usa Olinda
+OData para 2014-2024 e a API legada `arqleg` para 2000-2013, pula arquivos já
+presentes e reporta falhas sem inventar dados. A padronização real está em
+`src/processing/standardize_ifdata.py`.
 
 ### Nota sobre `standardize_ifdata.py` (requisito 1.2)
 

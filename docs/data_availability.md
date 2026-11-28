@@ -39,10 +39,11 @@ make data
 make features
 ```
 
-O cache SGS é obtido com `python -m src.collection.download_sgs --forcar`.
-`src/collection/download_ifdata.py` ainda é um esqueleto (`baixar_lote` levanta
-`NotImplementedError`); enquanto não for implementado, um clone limpo não
-consegue reproduzir a coleta do IFData apenas com `make collect`.
+A coleta completa é reproduzida com `make collect`: o cache SGS vem de
+`python -m src.collection.download_sgs --forcar` e os CSVs IFData de
+`python -m src.collection.download_ifdata --baixar` (Olinda OData para
+2014-2024 e API legada `arqleg` para 2000-2013, com retomada dos arquivos já
+presentes). Nenhum dado é inventado; falhas são reportadas para nova execução.
 
 ## 3. Mapeamento programa → resultado
 

@@ -59,7 +59,7 @@ make features
 make train
 make report
 make test</pre>
-<p class="pequeno"><code>make data</code> reconstrói <code>data/interim/ifdata_long.parquet</code>, <code>ifdata_wide.parquet</code> e <code>standardization_report.txt</code> a partir dos CSVs crus locais. O cache SGS é obrigatório: sem ele, <code>src/collection/download_sgs.py</code> falha com erro explícito, nunca inventa constantes. <code>src/collection/download_ifdata.py</code> ainda é um esqueleto; implementar a coleta completa é pré-requisito para reproduzir o pacote a partir de um clone limpo.</p>
+<p class="pequeno"><code>make data</code> reconstrói <code>data/interim/ifdata_long.parquet</code>, <code>ifdata_wide.parquet</code> e <code>standardization_report.txt</code> a partir dos CSVs crus locais. O cache SGS é obrigatório: sem ele, <code>src/collection/download_sgs.py</code> falha com erro explícito, nunca inventa constantes. <code>src/collection/download_ifdata.py</code> reproduz a coleta do notebook original (Olinda OData 2014-2024 e API legada <code>arqleg</code> 2000-2013); <code>make collect</code> reconstrói o cache num clone limpo.</p>
 
 <h2>5. Mapeamento programa → resultado</h2>
 <table>
