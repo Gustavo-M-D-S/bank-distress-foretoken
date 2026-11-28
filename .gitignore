@@ -5,11 +5,9 @@ __pycache__/
 .pytest_cache/
 *.log
 
-# Dados: padrão AEA — originais imutáveis e derivados nunca versionados
-# Exceção: os CSVs crus do IFData são publicados para que `make data` gere
-# `ifdata_long.csv.gz` (100,2 MB, acima do limite do GitHub) a partir deles.
-data/raw/*
-!data/raw/ifdata_olinda/
+# Dados: o Plano A exige que files crus e derivados nunca sejam versionados;
+# `make collect` reproduz a coleta e `make data` gera os painéis em data/interim/.
+data/raw/
 data/interim/
 data/processed/
 dados/
