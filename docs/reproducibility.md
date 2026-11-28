@@ -41,9 +41,9 @@ ser usado para escolher hiperparâmetros ou limiar: o limiar vem da validação.
    `src.collection.download_sgs`) grava em `data/raw/`. A ausência de cache
    macro é erro explícito: não há fallback numérico.
 2. **Padronização** — `make data` (`src.processing.standardize_ifdata`) gera
-   `data/interim/ifdata_long.parquet`, `ifdata_wide.parquet` e
-   `standardization_report.txt`. O app aceita sufixos legados `.csv.gz`/`.csv`
-   quando o Parquet ainda não foi gerado.
+   `data/interim/ifdata_long.csv.gz`, `ifdata_wide.csv` e
+   `standardization_report.txt`. Os painéis canônicos em Parquet ainda não são
+   produzidos por esta etapa; os CSVs são a forma derivada atual.
 3. **REGESP** — `src/processing/parse_regesp.py` + `reconcile_entities.py`
    cruzam regimes especiais pelo `cod_inst` (raiz do CNPJ, 8 dígitos).
 4. **Rótulo e janelas** — `make features` (`src/features/build_dataset.py`)
@@ -60,11 +60,11 @@ Registre os checksums das fontes e dos artefatos finais para auditoria:
 
 ```bash
 # Linux/macOS
-sha256sum data/raw/regesp/* data/interim/*.parquet outputs/metrics/*.json \
-  > outputs/tables/checksums.txt
+sha256sum data/raw/regesp/* data/interim/ifdata_long.csv.gz \
+  data/interim/ifdata_wide.csv outputs/metrics/*.json > outputs/tables/checksums.txt
 # Windows PowerShell
-Get-FileHash -Algorithm SHA256 data\interim\*.parquet, outputs\metrics\*.json |
-  Format-Table Path, Hash
+Get-FileHash -Algorithm SHA256 data\interim\ifdata_long.csv.gz, `
+  data\interim\ifdata_wide.csv, outputs\metrics\*.json | Format-Table Path, Hash
 ```
 
 `config/paths.py` é a única fonte de verdade para caminhos. Nenhuma etapa

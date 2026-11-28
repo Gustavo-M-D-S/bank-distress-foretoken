@@ -26,7 +26,7 @@ resultados reprodutíveis.
 
 ```
 config/                  paths.py (caminhos) + experiment.yaml (protocolo)
-data/raw/                IFData, REGESP e SGS  (dados brutos)
+data/raw/                IFData publicado; REGESP/SGS locais (brutos)
 data/interim/            painéis padronizados + relatório
 data/processed/          features, folds, tokens e artefatos do modelo
 src/collection/          download de IFData e SGS
