@@ -5,7 +5,7 @@ __pycache__/
 .pytest_cache/
 *.log
 
-# Dados: RFC AEA — imutáveis e derivados nunca versionados
+# Dados: padrão AEA — originais imutáveis e derivados nunca versionados
 data/raw/
 data/interim/
 data/processed/
@@ -15,11 +15,15 @@ dados/
 outputs/models/
 outputs/figures/
 
-# Artefatos legados
+# Artefatos binários e legados
 *.pt
+*.pth
 *.npy
 *.npz
 *.parquet
 *.csv.gz
+
+# Backup do Git antigo: preservado apenas no disco, nunca publicado
+.git_corrompido_backup/
 
 # Versionados: src/, config/, tests/, docs/, outputs/tables/, outputs/metrics/*.json
