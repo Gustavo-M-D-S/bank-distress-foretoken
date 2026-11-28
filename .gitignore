@@ -6,7 +6,10 @@ __pycache__/
 *.log
 
 # Dados: padrão AEA — originais imutáveis e derivados nunca versionados
-data/raw/
+# Exceção: os CSVs crus do IFData são publicados para que `make data` gere
+# `ifdata_long.csv.gz` (100,2 MB, acima do limite do GitHub) a partir deles.
+data/raw/*
+!data/raw/ifdata_olinda/
 data/interim/
 data/processed/
 dados/
