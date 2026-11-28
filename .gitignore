@@ -5,9 +5,11 @@ __pycache__/
 .pytest_cache/
 *.log
 
-# Dados: o Plano A exige que files crus e derivados nunca sejam versionados;
+# Dados: o Plano A exige que dados crus e derivados nunca sejam versionados;
 # `make collect` reproduz a coleta e `make data` gera os painéis em data/interim/.
-data/raw/
+# Exceção: o REGESP é coletado manualmente e não pode ser regerado pela coleta.
+data/raw/*
+!data/raw/regesp/
 data/interim/
 data/processed/
 dados/
