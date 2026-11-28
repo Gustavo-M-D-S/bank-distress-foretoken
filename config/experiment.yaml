@@ -1,0 +1,98 @@
+# Configuração declarativa do experimento (sem "números mágicos" no código).
+projeto: bank-distress-foretoken
+versao_protocolo: 2
+
+# ------------------------------------------------------------------- amostra
+amostra:
+  ano_inicial: 2000
+  ano_final: 2024
+  horizonte_dias: 365          # janela de previsão do rótulo REGESP
+  lag_publicacao_dias: 60      # defasagem até o dado estar disponível
+  janela_k: 4                  # trimestres por sequência (TabFormer hierárquico)
+  faixas_quantis: 64
+  token_zero: false
+  winsorizacao: [0.005, 0.995] # percentis ajustados SOMENTE no treino de cada fold
+  semente: 42
+
+# --------------------------------------------------- fontes externas (cache)
+# Nenhuma série macro tem fallback numérico: cache ausente = erro explícito.
+macro:
+  codigos_sgs:
+    selic_meta: 432
+    ipca_mensal: 433
+    ibc_br_dessazonalizado: 24364   # substitui o antigo PIB 438
+  base_ipca: "2024-12"             # índice 100 em dez/2024 (inflação e deflator)
+  data_inicial: 01/01/2000
+  data_final: 31/12/2024
+
+# --------------------------------------------------------------- feature engineering
+features:
+  n_segmentos_porte: 5             # quintis do ativo_total REAL no treino do fold
+  minimo_trimestres_ltm: 4
+  divisor_fluxo_semestral: 2       # DRE acumulada em 06/12 -> F_t - F_{t-1}
+  variaveis_binarias: [pl_negativo]
+
+# -------------------------------------------------- rolling origin (duplo embargo)
+# O embargo de 1 ano aparece duas vezes: entre treino e validação e entre
+# validação e teste. Isso evita que a janela de rotulação (horizonte de 365
+# dias) cruze as fronteiras temporais.
+folds:
+  - nome: fold_1
+    treino: [2000, 2005]
+    embargo_treino_validacao: [2006, 2006]
+    validacao: [2007, 2008]
+    embargo_validacao_teste: [2009, 2009]
+    teste: [2010, 2013]
+  - nome: fold_2
+    treino: [2000, 2009]
+    embargo_treino_validacao: [2010, 2010]
+    validacao: [2011, 2012]
+    embargo_validacao_teste: [2013, 2013]
+    teste: [2014, 2018]
+  - nome: fold_3
+    treino: [2000, 2014]
+    embargo_treino_validacao: [2015, 2015]
+    validacao: [2016, 2017]
+    embargo_validacao_teste: [2018, 2018]
+    teste: [2019, 2024]
+
+# ----------------------------------------------------------- hiperparâmetros
+modelos:
+  logit_l1:
+    C: [0.01, 0.1, 1.0]
+    max_iter: 2000
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 5
+    max_features: sqrt
+  lightgbm:
+    n_estimators: 400
+    scale_pos_weight_max: 50
+    early_stopping_rounds: 30
+  vae:
+    arquitetura: [64, 32, 16]
+    epocas: 60
+    lote: 512
+    taxa_aprendizagem: 0.001
+    beta_kl: 1.0
+    paciencia: 10
+  tabformer:
+    d_field: 32
+    d_seq: 64
+    n_cabecas_field: 4
+    n_cabecas_seq: 4
+    camadas_field: 1
+    camadas_seq: 2
+    dropout: 0.1
+    taxa_mascara: 0.15
+    epocas_pre_treino: 20
+    epocas_ajuste: 30
+    lote: 64
+    taxa_aprendizagem: 0.0001
+    pos_weight_max: 50
+
+# ------------------------------------------------------------------ robustez
+robustez:
+  horizontes_dias: [180, 365, 730]
+  lags_publicacao_dias: [60, 90]
+  bootstrap_reamostragens: 1000

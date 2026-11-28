@@ -1,0 +1,57 @@
+{
+ "n": 24283,
+ "positivos": 14,
+ "taxa_base_auprc": 0.0005765350069850683,
+ "auroc": 0.8966288563305335,
+ "auprc": 0.02106055941418882,
+ "f1": 0.038834951456310676,
+ "precisao": 0.02247191011235955,
+ "revocacao": 0.14285714285714285,
+ "especificidade": 0.9964151798590795,
+ "acuracia": 0.9959230737553021,
+ "limiar": 0.2546837031841278,
+ "matriz": {
+  "VP": 2,
+  "FP": 87,
+  "FN": 12,
+  "VN": 24182
+ },
+ "validacao": {
+  "n": 24034,
+  "positivos": 13,
+  "taxa_base_auprc": 0.0005409003933891654,
+  "auroc": 0.9379709420923359,
+  "auprc": 0.010444661877716737,
+  "f1": 0.05504587155963303,
+  "precisao": 0.03125,
+  "revocacao": 0.23076923076923078,
+  "especificidade": 0.9961283876607968,
+  "acuracia": 0.9957144045934926,
+  "limiar": 0.2546837031841278,
+  "matriz": {
+   "VP": 3,
+   "FP": 93,
+   "FN": 10,
+   "VN": 23928
+  }
+ },
+ "configuracao": {
+  "oculto": 128,
+  "camadas": 4,
+  "cabecas": 8,
+  "dropout": 0.15,
+  "tamanho_lote": 512,
+  "epocas_pre_treino": 8,
+  "epocas_ajuste": 20,
+  "taxa_pre_treino": 0.001,
+  "taxa_aprendizado": 0.0003,
+  "teto_peso_positivo": 50.0,
+  "peso_positivo": 50.0,
+  "semente": 42,
+  "dispositivo": "cpu",
+  "n_parametros": 1091201,
+  "teste_rapido": false,
+  "horizonte_dias": 365,
+  "tempo_total_segundos": 8754.1
+ }
+}

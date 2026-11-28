@@ -1,0 +1,25 @@
+# Ambientes e caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.log
+
+# Dados: RFC AEA — imutáveis e derivados nunca versionados
+data/raw/
+data/interim/
+data/processed/
+dados/
+
+# Modelos e figuras grandes
+outputs/models/
+outputs/figures/
+
+# Artefatos legados
+*.pt
+*.npy
+*.npz
+*.parquet
+*.csv.gz
+
+# Versionados: src/, config/, tests/, docs/, outputs/tables/, outputs/metrics/*.json
